@@ -9,6 +9,6 @@ Meeting notes, [2013.04.25]
 Here's an example of a complete picture:
 
  * Core parallel scheduler (LVar implementation)
- * Concurrent bag implementation
+ * Concurrent bag implementation (possibly reagent-ified?)
  * Reagents implementation / storing waitlists?
 
