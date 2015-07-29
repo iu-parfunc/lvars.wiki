@@ -4,17 +4,19 @@
 
 ### Definite laws for `ParFuture`
 
+This refers to a new version (2015.07) of ParFuture where `spawn`/`read`/`Future` are completely separate from `new`/`put`/`get`/`IVar`.
+
  * __spawn reordering__
 ```Haskell
 (do x <- spawn f; y <- spawn g; m) == 
 (do y <- spawn g; x <- spawn f; m)
 ```
 
-This law also holds for IVars + `fork`.
+(This law also holds for IVars + `fork`.)
 
- * __spawn/get identity__
+ * __spawn/read identity__
 ```Haskell
-(spawn m >>= get)  == m
+(spawn m >>= read)  == m
 ```
 
 ### Optional laws for `ParFuture` monads
