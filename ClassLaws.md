@@ -38,7 +38,7 @@ My proposal is that this is modeled by a `ForgettableFuture` class, and converse
 (spawn err >> m) == loop
 ```
 
- * Idempotence for all actions in the monad
+ * Idempotence for all actions in the monad.  This can be modeled in general by `IdempotentMonad` or `IdempotentParMonad`.  (which?)
 ```Haskell
 (m >> m) == m
 ```
