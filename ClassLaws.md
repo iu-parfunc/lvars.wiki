@@ -4,7 +4,7 @@
 
 
 
-### Definite laws for Futures:
+### Definite laws for `ParFutures`
 
  * __spawn reordering__
 ```Haskell
