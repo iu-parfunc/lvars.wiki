@@ -53,7 +53,7 @@ My proposal is that this is modeled by a `ForgettableFutures` class, and convers
 
 ```Haskell
 (fork err >> m) == err
-(fork loop >> m) == loop
+(fork loop >> m) == loop || error
 ```
 
 This is absolutely required so that multiple put exceptions are flushed out deterministically.  Premature exiting of a computation based on the "main thread" completing is tantamount to nondeterministic cancelation of everything left running.
