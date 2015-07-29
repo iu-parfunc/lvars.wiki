@@ -1,5 +1,9 @@
 # Laws for the type classes in `par-classes` and `par-collections`
 
+## Par-collections
+
+ * TBD
+
 ## Par-classes
 
 ### Definite laws for `ParFuture`
