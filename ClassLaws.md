@@ -58,7 +58,7 @@ My proposal is that this is modeled by a `ForgettableFuture` class, and converse
 
 This is absolutely required so that multiple put exceptions are flushed out deterministically.  Premature exiting of a computation based on the "main thread" completing is tantamount to nondeterministic cancelation of everything left running.
 
- * Idempotence - in this case, the class that marks idempotence can also carry extra methods which include the `Eq`-requiring variant of `put`.  That is, `IdempotentParIVar` could be a subclass of both `ParIVar` and `IdempotentParMonad`, which both notes the property and adds the extra method(s).
+ * __Idempotence__ - in this case, the class that marks idempotence can also carry extra methods which include the `Eq`-requiring variant of `put`.  That is, `IdempotentParIVar` could be a subclass of both `ParIVar` and `IdempotentParMonad`, which both notes the property and adds the extra method(s).
 
 ### Optional laws for `ParIVar` monads
 
