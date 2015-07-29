@@ -38,8 +38,8 @@ err = return () >> undefined
 My proposal is that this is modeled by a `ForgettableFutures` class, and conversely an `UnforgettableFutures`.  A given monad can only be a member of at most one.  The first implies the law above, and the latter implies that:
 
 ```Haskell
-(spawn loop >> m) == loop || error
-(spawn err >> m) == err
+(spawn loop >> m) == loop || OtherError
+(spawn err >> m) == err || OtherError
 ```
 
  * Idempotence for all actions in the monad.  This can be modeled in general by `IdempotentMonad` or `IdempotentParMonad`.  (which?)
@@ -52,8 +52,8 @@ My proposal is that this is modeled by a `ForgettableFutures` class, and convers
  * __Non-speculative fork__ - the "speculative spawn" optional law above specifically does *not* hold for IVars + fork.  
 
 ```Haskell
-(fork err >> m) == err
-(fork loop >> m) == loop || error
+(fork err >> m)  == err  || OtherError
+(fork loop >> m) == loop || OtherError
 ```
 
 This is absolutely required so that multiple put exceptions are flushed out deterministically.  Premature exiting of a computation based on the "main thread" completing is tantamount to nondeterministic cancelation of everything left running.
