@@ -35,7 +35,7 @@ err = return () >> undefined
 (spawn err >> m) == m
 ```
 
-My proposal is that this is modeled by a `ForgettableFuture` class, and conversely an `UnforgettableFuture`.  A given monad can only be a member of at most one.  The first implies the law above, and the latter implies that:
+My proposal is that this is modeled by a `ForgettableFutures` class, and conversely an `UnforgettableFutures`.  A given monad can only be a member of at most one.  The first implies the law above, and the latter implies that:
 
 ```Haskell
 (spawn loop >> m) == loop
