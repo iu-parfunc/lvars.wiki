@@ -1,0 +1,56 @@
+# Laws for the type classes in `par-classes` and `par-collections`
+
+## Par-classes
+
+
+
+### Definite laws for Futures:
+
+ * __spawn reordering__
+```Haskell
+(do x <- spawn f; y <- spawn g; m) == 
+(do y <- spawn g; x <- spawn f; m)
+```
+
+This law also holds for IVars + `fork`.
+
+ * __spawn/get identity__
+```Haskell
+(spawn m >>= get)  == m
+```
+
+### Optional laws for ParFuture monads
+
+ * Speculative-only futures, which reveal divergence/exceptions only when reading the futures.
+```Haskell
+loop = return () >> loop
+err = return () >> undefined
+
+(spawn loop >> m) == m
+(spawn err >> m) == m
+```
+
+ * Idempotence for all actions in the monad
+```Haskell
+(m >> m) == m
+```
+
+### Definite laws for `ParIVar`
+
+ * __Non-speculative fork__ - the "speculative spawn" optional law above specifically does *not* hold for IVars + fork.  
+
+```Haskell
+(fork err >> m) == err
+(fork loop >> m) == loop
+```
+
+ * Idempotence - in this case, the class that marks idempotence can also carry extra methods which include the `Eq`-requiring variant of `put`.
+
+### Optional laws for `ParIVar` monads
+
+ * __Fully parallel__ - side effecting computations can be run in parallel to the same effect.
+```Haskell
+ (m1 >> m2) == (fork m1 >> m2)
+```
+
+This is modeled by the `ParThreadSafe` class already.  Notably, the `ParST` transformer requires `ParThreadSafe` of its underlying monad, but itself does not exhibit this property.
