@@ -21,6 +21,7 @@ This law also holds for IVars + `fork`.
 
  * Speculative-only futures, which reveal divergence/exceptions only when reading the futures.
 ```Haskell
+-- Here's some values whose WHNF is not bottom, but create bottom when run:
 loop = return () >> loop
 err = return () >> undefined
 
