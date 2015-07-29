@@ -2,9 +2,7 @@
 
 ## Par-classes
 
-
-
-### Definite laws for `ParFutures`
+### Definite laws for `ParFuture`
 
  * __spawn reordering__
 ```Haskell
@@ -19,7 +17,7 @@ This law also holds for IVars + `fork`.
 (spawn m >>= get)  == m
 ```
 
-### Optional laws for ParFuture monads
+### Optional laws for `ParFuture` monads
 
  * Speculative-only futures, which reveal divergence/exceptions only when reading the futures.
 ```Haskell
@@ -28,6 +26,13 @@ err = return () >> undefined
 
 (spawn loop >> m) == m
 (spawn err >> m) == m
+```
+
+My proposal is that this is modeled by a `ForgettableFuture` class, and conversely an `UnforgettableFuture`.  A given monad can only be a member of at most one.  The first implies the law above, and the latter implies that:
+
+```Haskell
+(spawn loop >> m) == loop
+(spawn err >> m) == loop
 ```
 
  * Idempotence for all actions in the monad
