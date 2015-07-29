@@ -52,7 +52,7 @@ My proposal is that this is modeled by a `ForgettableFuture` class, and converse
 (fork loop >> m) == loop
 ```
 
- * Idempotence - in this case, the class that marks idempotence can also carry extra methods which include the `Eq`-requiring variant of `put`.
+ * Idempotence - in this case, the class that marks idempotence can also carry extra methods which include the `Eq`-requiring variant of `put`.  That is, `IdempotentParIVar` could be a subclass of both `ParIVar` and `IdempotentParMonad`, which both notes the property and adds the extra method(s).
 
 ### Optional laws for `ParIVar` monads
 
