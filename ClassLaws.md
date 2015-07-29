@@ -38,7 +38,7 @@ err = return () >> undefined
 My proposal is that this is modeled by a `ForgettableFutures` class, and conversely an `UnforgettableFutures`.  A given monad can only be a member of at most one.  The first implies the law above, and the latter implies that:
 
 ```Haskell
-(spawn loop >> m) == loop
+(spawn loop >> m) == loop || error
 (spawn err >> m) == err
 ```
 
