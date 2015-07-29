@@ -39,7 +39,7 @@ My proposal is that this is modeled by a `ForgettableFutures` class, and convers
 
 ```Haskell
 (spawn loop >> m) == loop
-(spawn err >> m) == loop
+(spawn err >> m) == err
 ```
 
  * Idempotence for all actions in the monad.  This can be modeled in general by `IdempotentMonad` or `IdempotentParMonad`.  (which?)
